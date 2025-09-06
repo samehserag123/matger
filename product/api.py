@@ -28,7 +28,7 @@ def product_list_api(request):
     #ordering_fields = ['price', 'brand']
     #filterset_class =  ProductFilter
     #filterset_fields = ['name']
-    #ووووpermission_classes = [IsAuthenticated]
+    #permission_classes = [IsAuthenticated]
 
 class ProductListApi(generics.ListCreateAPIView):
     serializer_class = ProductSerializer
@@ -38,6 +38,8 @@ class ProductListApi(generics.ListCreateAPIView):
     ordering_fields = ['price', 'brand']
     filterset_class =  ProductFilter
     filterset_fields = ['name']
+    permission_classes = [IsAuthenticated]
+
 
     def get_queryset(self):
         return Product.objects.select_related('brand')\
@@ -50,20 +52,20 @@ class ProductListApi(generics.ListCreateAPIView):
 
 
 
-class ProductDetailAPI(RetrieveUpdateDestroyAPIView):
+class ProductDetailAPI(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = ProductDetailSerializer
     queryset = Product.objects.all() 
     lookup_field = 'slug'   
 
 
 
-class BrandApi(ListAPIView):
+class BrandApi(generics.ListAPIView):
     serializer_class = BrandSerializer
     queryset = Brand.objects.all()
 
 
 
-class BrandDetailApi(RetrieveUpdateDestroyAPIView):
+class BrandDetailApi(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = BrandDetailSerializer
     queryset = Brand.objects.all()
     lookup_field = 'slug'        

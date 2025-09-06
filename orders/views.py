@@ -34,7 +34,9 @@ def add_to_cart(request):
         quantity = request.POST['quantity']
         
         product = Product.objects.get(id=product_id)
-        cart = Cart.objects.get(user=request.user, status='Inprogress')
+        #cart = Cart.objects.get(user=request.user, status='Inprogress')
+        cart, created = Cart.objects.get_or_create(user=request.user)
+
         cart_detail,created = CartDetail.objects.get_or_create(cart=cart,product=product)
 
         cart_detail.quantiy=int(quantity)

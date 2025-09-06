@@ -14,7 +14,8 @@ CART_STATUS = (
     )
 
 class Cart(models.Model):
-    user = models.ForeignKey(User, related_name='cart_user', on_delete=models.SET_NULL,null=True, blank=True)    
+    #user = models.ForeignKey(User, related_name='cart_user', on_delete=models.SET_NULL,null=True, blank=True)    
+    user = models.ForeignKey(User, on_delete=models.CASCADE, unique=True)
     status = models.CharField(max_length=12 , choices=CART_STATUS)
 
 

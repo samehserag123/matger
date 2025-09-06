@@ -3,6 +3,7 @@ from . import views
 from .views import ProductList, ProductDetail, add_review, BrandList, BrandDetail, Product_list_debug  , product_list_with_ajax 
 from .api import product_list_api, ProductListApi, ProductDetailAPI, BrandApi, BrandDetailApi
 from .views import product_video_view
+#from .views import create_review
 
 
 
@@ -18,13 +19,12 @@ urlpatterns = [
 
     #api
     #path('api/list',product_list_api, name='product_list'),
-    path('api/list/', ProductListApi.as_view(), name='product_list'),
-    path('api/list/cbv', ProductListApi.as_view()),
     path('api/list/cbv/brands', BrandApi.as_view()),
     path('api/list/cbv/brands/<slug:slug>', BrandDetailApi.as_view()),
-
+    path('api/list/', ProductListApi.as_view(), name='product_list'),
+    path('api/list/cbv', ProductListApi.as_view()),  
     path('api/list/cbv/<slug:slug>', ProductDetailAPI.as_view()),
-
+   
 
    # path('', ProductList.as_view(),name='product_list'),
     path('debug', Product_list_debug, name='product_list_debug'),
@@ -34,6 +34,7 @@ urlpatterns = [
     path('brands/', BrandList.as_view(),name='brand_list'),
     path('brands/<slug:slug>',BrandDetail.as_view(), name='brand_detail' ),
 
+    #path('reviews/create/', create_review, name='create_review'),
 
 
 ]

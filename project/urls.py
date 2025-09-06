@@ -24,6 +24,7 @@ import debug_toolbar
 
 
 urlpatterns = [
+    #path('products/', include('product.urls')),
     path('dj-rest-auth/', include('dj_rest_auth.urls')),
     path('accounts/', include('django.contrib.auth.urls')),
     path('accounts/', include('accounts.urls', namespace='accounts')),

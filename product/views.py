@@ -9,8 +9,24 @@ from django.views.decorators.cache import cache_page
 from django.utils.decorators import method_decorator
 from django.template.loader import render_to_string
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+#from rest_framework.decorators import api_view, permission_classes
+#from rest_framework.permissions import IsAuthenticated
+#from rest_framework.response import Response
 
+#from .models import Cart, CartItem, Product
+#from django.shortcuts import get_object_or_404, redirect
 
+#def add_to_cart(request, product_id):
+    #product = get_object_or_404(Product, id=product_id)
+
+    #cart, created = Cart.objects.get_or_create(user=request.user)
+
+    #cart_item, item_created = CartItem.objects.get_or_create(cart=cart, product=product)
+    #if not item_created:
+        #cart_item.quantity += 1
+    #cart_item.save()
+
+    #return redirect('cart_detail')
 
 
 # Create your views here.
@@ -100,6 +116,7 @@ def product_list_with_ajax(request):
 
 
     return render(request,'product/product_list.html',{'object_list':page_obj ,'all_count':all_count})
+    #cart, created = Cart.objects.get_or_create(user=request.user)
 
 class ProductList(ListView):
     model = Product
@@ -170,3 +187,5 @@ class BrandDetail(ListView):
     
 def product_video_view(request):
     return render(request, 'product/product-video.html')
+
+
